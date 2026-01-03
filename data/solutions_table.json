@@ -1,0 +1,5 @@
+{
+  "High": "Immediate coverage upgrade is strongly recommended.",
+  "Medium": "Consider increasing coverage during the next renewal.",
+  "Low": "Current coverage is sufficient."
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Coverage Advisor Chatbot</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+        textarea {
+            width: 600px;
+            height: 120px;
+        }
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        #response {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            width: 600px;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Coverage Advisor Chatbot (LLM + DL)</h2>
+
+<p>Describe your insurance details in plain English:</p>
+
+<textarea id="userInput">
+I am 25 years old earning 4 lakhs and my health insurance coverage is 1 lakh. Is it enough?
+</textarea>
+
+<br>
+
+<button onclick="askAdvisor()">Ask Advisor</button>
+
+<div id="response"></div>
+
+<script>
+function askAdvisor() {
+    const message = document.getElementById("userInput").value;
+
+    fetch("/chat", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message: message })
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("response").innerHTML =
+            "<b>Coverage Type:</b> " + data.coverageType + "<br>" +
+            "<b>Risk Level:</b> " + data.risk + "<br>" +
+            "<b>Advisor Suggestion:</b> " + data.advice;
+    })
+    .catch(error => {
+        document.getElementById("response").innerHTML =
+            "Error connecting to advisor.";
+        console.error(error);
+    });
+}
+</script>
+
+</body>
+</html>

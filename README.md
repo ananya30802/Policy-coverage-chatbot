@@ -1,0 +1,1 @@
+This project simulates LLM-style reasoning where a central planner analyzes inputs, invokes primitive functions as tools, and synthesizes outputs, similar to modern tool-augmented GenAI systems.

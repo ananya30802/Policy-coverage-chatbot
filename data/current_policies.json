@@ -1,0 +1,16 @@
+[
+  {
+    "coverageType": "Health",
+    "currentLimit": 300000,
+    "recommendedLimit": 500000,
+    "age": 35,
+    "income": 600000
+  },
+  {
+    "coverageType": "Life",
+    "currentLimit": 500000,
+    "recommendedLimit": 1000000,
+    "age": 28,
+    "income": 400000
+  }
+]
